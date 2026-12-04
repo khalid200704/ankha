@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.env.*.local
+.vercel/
+.supabase/
+npm-debug.log*
+
+.vercel
+*.md

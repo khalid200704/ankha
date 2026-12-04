@@ -1,0 +1,28 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "src/app/api/scans/cleanup/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    },
+    "src/app/api/jobs/account-deletions/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    },
+    "src/app/api/jobs/routine-cycles/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "receipt-scan-cleanup": {
+      "schedule": "17 3 * * *",
+      "function": "app/api/scans/cleanup/route"
+    },
+    "routine-goal-cycles": {
+      "schedule": "23 3 * * *",
+      "function": "app/api/jobs/routine-cycles/route"
+    },
+    "account-deletions": {
+      "schedule": "41 3 * * *",
+      "function": "app/api/jobs/account-deletions/route"
+    }
+  }
+}
